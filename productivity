@@ -194,8 +194,19 @@ for moddir in "$__PRDVTY_ROOT/modules/"*; do
 	done
 done
 
-# At the end, replace the PROMPT_COMMAND by ours
+# At the end, replace the PROMPT_COMMAND by ours, keeping the previous one
+# as a post-exec callback (bash 5.1+ array form: only the first element is kept)
+if [[ -n "${PROMPT_COMMAND:-}" ]] && [[ "$PROMPT_COMMAND" != *prdvty::shellPostExec* ]]; then
+	typeset -g PRDVTY_PROMPT_COMMAND_ORIG="$PROMPT_COMMAND"
+	function prdvty::promptCommandOrig {
+		eval "$PRDVTY_PROMPT_COMMAND_ORIG"
+	}
+	prdvty::shellPostExecRegister before "prdvty::promptCommandOrig"
+fi
 PROMPT_COMMAND='prdvty::shellPostExec $?'
-trap 'prdvty::shellPreExec' DEBUG
 
+if [[ -n "$(trap -p DEBUG)" ]] && [[ "$(trap -p DEBUG)" != *prdvty::shellPreExec* ]]; then
+	logInfo "Warning: replacing existing DEBUG trap: $(trap -p DEBUG)"
+fi
+trap 'prdvty::shellPreExec' DEBUG
 # vim: ft=sh

@@ -145,12 +145,12 @@ function prdvty::shellPreExec {
 
 	# Call out pre-exec callbacks
 	typeset cb
-	for cb in ${PRDVTY_PREEXECCB[@]}; do
+	for cb in "${PRDVTY_PREEXECCB[@]}"; do
 		[ -n "$cb" ] || continue
 		# extdebug is needed to prevent the execution of a command.
 		# It'll be disabled after a successful callback, or after calling the shellPostExec command
 		shopt -s extdebug
-		$cb || return 1
+		eval "$cb" || return 1
 		shopt -u extdebug
 	done
 }
@@ -161,9 +161,9 @@ function prdvty::shellPostExec {
 
 	# Call our post-exec callbacks
 	typeset cb
-	for cb in ${PRDVTY_POSTEXECCB[@]}; do
+	for cb in "${PRDVTY_POSTEXECCB[@]}"; do
 		[ -n "$cb" ] || continue
-		$cb "$retcode"
+		eval "$cb \"\$retcode\""
 	done
 }
 

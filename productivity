@@ -146,7 +146,7 @@ function prdvty::shellPreExec {
 		shopt -u extdebug
 		return
 	fi
-
+    [[ -n "${PRDVTY_PREEXECTIME:-}" ]] || PRDVTY_PREEXECTIME="$SECONDS"
 	# Call out pre-exec callbacks
 	typeset cb
 	for cb in "${PRDVTY_PREEXECCB[@]}"; do
@@ -169,6 +169,7 @@ function prdvty::shellPostExec {
 		[ -n "$cb" ] || continue
 		eval "$cb \"\$retcode\""
 	done
+
 }
 
 # -----------------------------------------------------------------------------

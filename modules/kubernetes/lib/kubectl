@@ -158,7 +158,7 @@ function kubernetes::fileChangedAction {
 	case "$action" in
 		warn|stop)
 			typeset -i now="$(date +%s)"
-			echo "# [!] WARNING: File '$kcfile' changed since last command ($(($now - $ts)) sec ago)"
+			echo "# [!] WARNING: File '$file' changed since last command ($(($now - $ts)) sec ago)"
 			if [[ "$action" == "stop" ]]; then
 				echo "# [!] Execution of current command was stopped. Retry it if config change is ok"
 				return 1

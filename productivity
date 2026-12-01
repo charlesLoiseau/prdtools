@@ -66,23 +66,27 @@ function prdvty::envPathAdd {
 		shift
 	fi
 
+	typeset current="${!var:-}" newpath= p=
 	for newpath in "$@"; do
 		typeset OIFS="$IFS"
 		IFS=":"
-		for p in $PATH; do
+		# Skip paths already present in the target variable
+		for p in $current; do
 			[ "$newpath" = "$p" ] && {
 				IFS="$OIFS"
 				continue 2
 			}
 		done
 		IFS="$OIFS"
-		# Where to add the path
+		# Where to add the path (no leading/trailing ":" when the variable is empty,
+		# an empty entry would mean "current directory")
 		if [ "$where" = "before" ]; then
-			eval export $var="$newpath:\$$var"
+			current="$newpath${current:+:$current}"
 		else
-			eval export $var="\$$var:$newpath"
+			current="${current:+$current:}$newpath"
 		fi
 	done
+	export "$var=$current"
 
 }
 

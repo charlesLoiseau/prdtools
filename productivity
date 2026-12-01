@@ -169,7 +169,7 @@ function prdvty::shellPostExec {
 		[ -n "$cb" ] || continue
 		eval "$cb \"\$retcode\""
 	done
-
+    unset PRDVTY_PREEXECTIME
 }
 
 # -----------------------------------------------------------------------------

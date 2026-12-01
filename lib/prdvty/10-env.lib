@@ -15,7 +15,10 @@ export HISTCONTROL=ignorespace,erasedups
 # Set the history file per host, useful when homedir is on nfs
 export HISTFILE="$HOME/.bash_history.d/$(uname -n)"
 [[ -d "${HISTFILE%/*}" ]] || mkdir -p "${HISTFILE%/*}"
-
+function prdvty::historySync {
+	history -a
+}
+prdvty::shellPostExecRegister "prdvty::historySync"
 
 # =============================================================================
 # Readline configuration

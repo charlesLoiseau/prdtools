@@ -8,6 +8,16 @@ A set of tools and script for a powerful bash experience in production
 Productivity (alias prdvty), is a library for bash 4.2+, aimed at improving your Linux shell experience.
 It provides and configure some tools, and can be extended by your own script placed 
 
+## Installation
+
+Requirements: bash 4.2+, a UTF-8 terminal (for the powerline prompt), and `fzf` for fuzzy search (optional, e.g. `apt install fzf`).
+
+```bash
+git clone --recurse-submodules https://github.com/charlesLoiseau/prdtools.git /opt/prdtools
+echo 'source /opt/prdtools/productivity' >> ~/.bashrc
+```
+
+The `--recurse-submodules` option is required for the `parallel` tool (`modules/tools`).
 
 ## Features
 

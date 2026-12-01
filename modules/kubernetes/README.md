@@ -3,9 +3,9 @@
 ## Variables
 
   - `PRDVTY_KUBERNETES_CONFIG_NAMES="kubeconfig"`: List of filenames to look for in the folder hierarchy
-  - `PRDVTY_KUBERNETES_KUBECTL_PATHS="$HOME/bin"`: List of paths where to search for kubectl
+  - `PRDVTY_KUBERNETES_BIN_PATHS="$HOME/bin"`: List of paths where to search for kubectl
   - `PRDVTY_KUBERNETES_CONFIG_CHANGEWARN="true"`: Should the script monitor for changes in the kubeconfig file between runs.
-  - `PRDVTY_KUBERNETES_CONFIG_CHANGE_ACTION="retry"`: What action should be done upon change of kubeconfig
+  - `PRDVTY_KUBERNETES_CONFIG_CHANGE_ACTION="warn"`: What action should be done upon change of kubeconfig
 
 #### PRDVTY_KUBERNETES_CONFIG_CHANGE_ACTION
 

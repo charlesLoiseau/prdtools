@@ -7,6 +7,7 @@
 # Increase retention commands
 export HISTSIZE=999999
 export HISTFILESIZE=999999
+shopt -s histappend
 # Add date + time of the command
 export HISTTIMEFORMAT="[ %F %T ] "
 # Ignore commands startin gwith space, and remove duplicated commands

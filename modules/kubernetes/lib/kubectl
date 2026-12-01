@@ -166,6 +166,16 @@ function kubernetes::fileChangedAction {
 			return
 			;;
 		ask)
+			typeset -i now="$(date +%s)"
+			echo "# [!] WARNING: File '$file' changed since last command ($(($now - $ts)) sec ago)"
+			typeset answer=""
+			read -r -p "# Run the command anyway? [y/N] " answer </dev/tty
+			if [[ "$answer" == [yYoO]* ]]; then
+				return 0
+			fi
+			echo "# [!] Execution of current command was stopped."
+			return 1
+			;;
 
 			;;
 		*)

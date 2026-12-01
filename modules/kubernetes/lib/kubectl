@@ -176,8 +176,6 @@ function kubernetes::fileChangedAction {
 			echo "# [!] Execution of current command was stopped."
 			return 1
 			;;
-
-			;;
 		*)
 			echo >&2 "Unknown action '$action'"
 			;;
